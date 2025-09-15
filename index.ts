@@ -1,7 +1,11 @@
 import { stepCountIs, streamText } from "ai";
 import { google } from "@ai-sdk/google";
 import { SYSTEM_PROMPT } from "./prompts";
-import { getFileChangesInDirectoryTool } from "./tools";
+import {
+  getFileChangesInDirectoryTool,
+  generateCommitMessageTool,
+  writeReviewToMarkdownTool,
+} from "./tools";
 
 const codeReviewAgent = async (prompt: string) => {
   const result = streamText({
@@ -10,6 +14,8 @@ const codeReviewAgent = async (prompt: string) => {
     system: SYSTEM_PROMPT,
     tools: {
       getFileChangesInDirectoryTool: getFileChangesInDirectoryTool,
+      generateCommitMessageTool: generateCommitMessageTool,
+      writeReviewToMarkdownTool: writeReviewToMarkdownTool,
     },
     stopWhen: stepCountIs(10),
   });
@@ -20,5 +26,5 @@ const codeReviewAgent = async (prompt: string) => {
 };
 
 await codeReviewAgent(
-  "Review the code changes in '/home/phurhard/Desktop/Personal/ts_agent' directory, make your reviews and suggestions file by file",
+  "Review the code changes in '/home/phurhard/Desktop/Personal/ts_agent' directory, make your reviews and suggestions file by file, generate a commit message and save the reviews into a file",
 );
